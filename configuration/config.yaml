@@ -1,0 +1,117 @@
+# ============================================================
+# BESS Numerical Methods Project — Configuration File
+# ============================================================
+# Edit this file to customise the pipeline without touching
+# any source code. All paths can be absolute or relative to
+# the project root (BESS_Project/).
+# ============================================================
+
+# ----------------------------------------------------------
+# 1. DATA SOURCES
+# ----------------------------------------------------------
+data:
+  # Root directory containing monthly sub-folders (02.February, 03.March, …)
+  raw_data_dir: "c:/Users/HP/Desktop/Projects/BESS TA/PV_Battery_EMS_Operational_Dataset/PV_Battery_EMS_Operational_Dataset/Dataset"
+
+  # Where to write cleaned/processed files
+  processed_dir: "data/processed"
+
+  # Analysis period (None = use all available files)
+  start_date: "2019-02-13"
+  end_date:   "2019-12-31"
+
+# ----------------------------------------------------------
+# 2. COLUMN MAPPING
+# ----------------------------------------------------------
+# Map generic names → actual CSV column names
+columns:
+  time:         "TIME"
+  p_pv:         "P_PV"       # PV power (kW)
+  load:         "LOAD"       # Load consumption (kW)
+  p_bat:        "P_BAT"      # Battery power (kW)
+  p_grid:       "P_GRID"     # Grid exchange (kW)
+  p_bat_kwh:    "P_BAT_kWh"  # Per-minute energy increment (kWh)
+  delta_ess:    "DELTA_ESS"  # Cumulative ESS energy (kWh)
+  soc_real:     "SOC_REAL"   # Reference SOC (%)
+  ess_max:      "ESS_MAX"    # Nominal capacity (kWh) — first row only
+  ess_ini:      "ESS_INI"    # Initial ESS energy (kWh) — first row only
+
+# ----------------------------------------------------------
+# 3. UNITS
+# ----------------------------------------------------------
+units:
+  power: "kW"          # kW or W
+  time:  "minutes"     # minutes or seconds or hours
+  soc:   "percent"     # percent (0–100) or fraction (0–1)
+  energy: "kWh"
+
+# ----------------------------------------------------------
+# 4. POWER SIGN CONVENTION
+# ----------------------------------------------------------
+# "negative_charge": P_BAT < 0 when charging, > 0 when discharging
+# "positive_charge": P_BAT > 0 when charging, < 0 when discharging
+power_convention: "negative_charge"
+
+# ----------------------------------------------------------
+# 5. MEASUREMENT LOCATION
+# ----------------------------------------------------------
+# "ac": power measured at AC interface (apply efficiency)
+# "dc": power measured at DC battery terminals (do NOT apply efficiency twice)
+measurement_location: "ac"
+
+# ----------------------------------------------------------
+# 6. BATTERY CAPACITY
+# ----------------------------------------------------------
+# If read_from_data is true, ESS_MAX from first row of each day is used.
+# Otherwise, the fixed value below is used.
+battery:
+  read_from_data: true
+  nominal_capacity_kwh: 30.72   # Fallback value (kWh)
+
+# ----------------------------------------------------------
+# 7. EFFICIENCY SCENARIOS
+# ----------------------------------------------------------
+efficiency:
+  # Scenario 1: ideal (isolates numerical method effects)
+  ideal:
+    eta_charge:    1.00
+    eta_discharge: 1.00
+  # Scenario 2: realistic (sensitivity analysis)
+  realistic:
+    eta_charge:    0.95
+    eta_discharge: 0.95
+
+# ----------------------------------------------------------
+# 8. INTERPOLATION SETTINGS
+# ----------------------------------------------------------
+interpolation:
+  # Subsampling factors to test (multiples of 1-minute base)
+  sampling_steps: [5, 10, 15]  # minutes
+  lagrange_degree: 3           # Local Lagrange polynomial degree
+
+# ----------------------------------------------------------
+# 9. INTEGRATION SETTINGS
+# ----------------------------------------------------------
+integration:
+  # Resolutions (minutes) to compare
+  resolutions: [1, 5, 10, 15]
+  # Reference resolution (finest available)
+  reference_resolution: 1
+
+# ----------------------------------------------------------
+# 10. OUTPUT SETTINGS
+# ----------------------------------------------------------
+output:
+  figures_dir:  "results/figures"
+  tables_dir:   "results/tables"
+  reports_dir:  "results/reports"
+  logs_dir:     "results/logs"
+  figure_dpi:   150
+  figure_format: "png"
+
+# ----------------------------------------------------------
+# 11. LOGGING
+# ----------------------------------------------------------
+logging:
+  level: "INFO"       # DEBUG, INFO, WARNING, ERROR
+  log_file: "results/logs/pipeline.log"

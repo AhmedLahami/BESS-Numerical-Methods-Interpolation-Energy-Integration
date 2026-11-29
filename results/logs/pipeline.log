@@ -1,0 +1,124 @@
+2026-11-29 17:28:08,496 [INFO] __main__: ======================================================================
+2026-11-29 17:28:08,497 [INFO] __main__: BESS Numerical Methods Project — Pipeline Start
+2026-11-29 17:28:08,497 [INFO] __main__: ======================================================================
+2026-11-29 17:28:08,497 [INFO] __main__: Configuration: configuration/config.yaml
+2026-11-29 17:28:08,497 [INFO] __main__: 
+--- PHASE 1: Dataset Inspection ---
+2026-11-29 17:28:08,508 [INFO] data_inspection: Found 255 CSV files in date range [2019-02-13, 2019-12-31].
+2026-11-29 17:28:08,508 [INFO] data_inspection: Inspecting file 1/255: 20190213.csv
+2026-11-29 17:28:09,543 [INFO] data_inspection: Inspecting file 31/255: 20190316.csv
+2026-11-29 17:28:10,603 [INFO] data_inspection: Inspecting file 61/255: 20190416.csv
+2026-11-29 17:28:11,699 [INFO] data_inspection: Inspecting file 91/255: 20190605.csv
+2026-11-29 17:28:12,534 [INFO] data_inspection: Inspecting file 121/255: 20190709.csv
+2026-11-29 17:28:13,241 [INFO] data_inspection: Inspecting file 151/255: 20190815.csv
+2026-11-29 17:28:14,341 [INFO] data_inspection: Inspecting file 181/255: 20190919.csv
+2026-11-29 17:28:15,299 [INFO] data_inspection: Inspecting file 211/255: 20191024.csv
+2026-11-29 17:28:16,399 [INFO] data_inspection: Inspecting file 241/255: 20191202.csv
+2026-11-29 17:28:16,959 [INFO] data_inspection: 
+=== DATASET INVENTORY SUMMARY ===
+2026-11-29 17:28:16,960 [INFO] data_inspection: Total files : 255
+2026-11-29 17:28:16,960 [INFO] data_inspection: Total rows  : 367200
+2026-11-29 17:28:16,961 [INFO] data_inspection: Date range  : 20190213 → 20191222
+2026-11-29 17:28:16,961 [INFO] data_inspection: Median sampling (s) : 60.0
+2026-11-29 17:28:16,962 [INFO] data_inspection: Files with missing timestamps : 0
+2026-11-29 17:28:16,962 [INFO] data_inspection: Files with duplicate timestamps : 0
+2026-11-29 17:28:16,962 [INFO] data_inspection: P_BAT range (kW) : [-16.3000, 41.1519]
+2026-11-29 17:28:16,963 [INFO] data_inspection: SOC range (%) : [0.0000, 100.0000]
+2026-11-29 17:28:16,968 [INFO] data_inspection: Dataset inventory saved → results\tables\dataset_inventory.csv
+2026-11-29 17:28:16,968 [INFO] __main__: 
+--- PHASE 2: Data Preprocessing ---
+2026-11-29 17:28:16,973 [INFO] data_inspection: Found 255 CSV files in date range [2019-02-13, 2019-12-31].
+2026-11-29 17:28:16,973 [INFO] data_preprocessing: Loading 255 CSV files...
+2026-11-29 17:28:17,062 [ERROR] data_preprocessing: Failed to load 20190313.csv: 'TIME'
+2026-11-29 17:28:17,722 [INFO] data_preprocessing: Merged 254 files → 365760 raw rows.
+2026-11-29 17:28:17,730 [INFO] data_preprocessing: Cleaning dataset...
+2026-11-29 17:28:17,753 [INFO] data_preprocessing: Removed 0 duplicate timestamps.
+2026-11-29 17:28:18,155 [INFO] data_preprocessing: Clean dataset: 365760 rows, 16 columns.
+2026-11-29 17:28:18,160 [INFO] data_preprocessing: Missing values per column:
+Series([], )
+2026-11-29 17:28:18,165 [INFO] data_preprocessing: Verifying power sign convention...
+2026-11-29 17:28:18,172 [INFO] data_preprocessing: Convention check | P_BAT<0 (charging): mean ΔSOC = -0.0944% (expect > 0)
+2026-11-29 17:28:18,175 [INFO] data_preprocessing: Convention check | P_BAT>0 (discharging): mean ΔSOC = 0.1990% (expect < 0)
+2026-11-29 17:28:21,536 [INFO] data_preprocessing: Clean dataset saved → data\processed\bess_full_dataset.csv
+2026-11-29 17:28:21,539 [INFO] data_preprocessing: Quality report saved → results\tables\data_quality_report.csv
+2026-11-29 17:28:21,542 [INFO] __main__: Working dataset: 365760 rows, 16 columns.
+2026-11-29 17:28:21,543 [INFO] __main__: 
+--- PHASE 3: Interpolation Experiment ---
+2026-11-29 17:28:21,559 [INFO] interpolation: Interpolation experiment: 7200 reference points (1-min).
+2026-11-29 17:28:21,559 [INFO] interpolation: --- Subsampling at 5-min intervals ---
+2026-11-29 17:28:21,959 [INFO] interpolation: Lagrange  (5-min step)                   | MAE=  1.2127 | RMSE=  3.6856 | MaxAE= 38.4857 | MBE= -0.0442
+2026-11-29 17:28:21,960 [INFO] interpolation: Cub.Spline(5-min step)                   | MAE=  1.2658 | RMSE=  3.8121 | MaxAE= 39.3111 | MBE= -0.0442
+2026-11-29 17:28:21,961 [INFO] interpolation: --- Subsampling at 10-min intervals ---
+2026-11-29 17:28:22,402 [INFO] interpolation: Lagrange  (10-min step)                  | MAE=  1.7636 | RMSE=  4.7176 | MaxAE= 36.9976 | MBE= +0.1693
+2026-11-29 17:28:22,403 [INFO] interpolation: Cub.Spline(10-min step)                  | MAE=  1.8324 | RMSE=  4.8597 | MaxAE= 38.6636 | MBE= +0.1693
+2026-11-29 17:28:22,403 [INFO] interpolation: --- Subsampling at 15-min intervals ---
+2026-11-29 17:28:22,838 [INFO] interpolation: Lagrange  (15-min step)                  | MAE=  1.9389 | RMSE=  4.8529 | MaxAE= 43.8252 | MBE= +0.2532
+2026-11-29 17:28:22,839 [INFO] interpolation: Cub.Spline(15-min step)                  | MAE=  2.0065 | RMSE=  5.0070 | MaxAE= 42.1354 | MBE= +0.2535
+2026-11-29 17:28:22,840 [INFO] __main__: Interpolation experiment complete (1.3 s).
+2026-11-29 17:28:22,841 [INFO] __main__: 
+--- PHASE 4: Integration Experiment ---
+2026-11-29 17:28:23,105 [INFO] integration: Reference (1-min Trapz): E_net=-159.3894, E_charge=6189.6926, E_disch=6030.3031 kWh
+2026-11-29 17:28:24,814 [INFO] integration: Resolution  1-min | Trapz: net=-159.3894 ch=6189.6926 di=6030.3031 | Simps: net=26869.1387 ch=     nan di=     nan kWh
+2026-11-29 17:28:25,192 [INFO] integration: Resolution  5-min | Trapz: net=-111.9559 ch=5708.5720 di=5596.6161 | Simps: net=1054.4449 ch=2531.2625 di=5636.7235 kWh
+2026-11-29 17:28:25,397 [INFO] integration: Resolution 10-min | Trapz: net=-16.0730 ch=5730.6499 di=5714.5769 | Simps: net=101.9415 ch=6674.8817 di=5764.7722 kWh
+2026-11-29 17:28:25,537 [INFO] integration: Resolution 15-min | Trapz: net=-109.9228 ch=5664.0215 di=5554.0987 | Simps: net=-1252.3356 ch=4318.8091 di=5769.4228 kWh
+2026-11-29 17:28:25,539 [INFO] __main__: Integration experiment complete (2.7 s).
+2026-11-29 17:28:25,539 [INFO] __main__: 
+--- PHASE 5: SOC Calculation ---
+2026-11-29 17:28:25,540 [INFO] soc_calculation: Battery capacity read from data: 30.7200 kWh
+2026-11-29 17:28:25,566 [INFO] soc_calculation: SOC initial: 60.1515%
+2026-11-29 17:28:25,807 [INFO] soc_calculation: --- Scenario: ideal (η_c=1.00, η_d=1.00) ---
+2026-11-29 17:28:56,539 [INFO] soc_calculation: SOC_Trapz_orig_ideal                     MAE=173.9424 RMSE=231.6622 MaxAE=590.8638 MBE=+75.0585 %
+2026-11-29 17:28:56,547 [INFO] soc_calculation: SOC_Simps_orig_ideal                     MAE=nan RMSE=nan MaxAE=nan MBE=+nan %
+2026-11-29 17:28:56,555 [INFO] soc_calculation: SOC_Trapz_Lagrange_ideal                 MAE=163.0577 RMSE=210.4057 MaxAE=575.6364 MBE=-45.7057 %
+2026-11-29 17:28:56,563 [INFO] soc_calculation: SOC_Simps_Lagrange_ideal                 MAE=nan RMSE=nan MaxAE=nan MBE=+nan %
+2026-11-29 17:28:56,571 [INFO] soc_calculation: SOC_Trapz_Spline_ideal                   MAE=160.3657 RMSE=207.3054 MaxAE=571.7033 MBE=-46.2268 %
+2026-11-29 17:28:56,580 [INFO] soc_calculation: SOC_Simps_Spline_ideal                   MAE=1076.0106 RMSE=1733.3702 MaxAE=4834.9454 MBE=+306.8618 %
+2026-11-29 17:28:56,580 [INFO] soc_calculation: --- Scenario: realistic (η_c=0.95, η_d=0.95) ---
+2026-11-29 17:29:26,299 [INFO] soc_calculation: SOC_Trapz_orig_realistic                 MAE=917.7055 RMSE=1046.1904 MaxAE=1674.2097 MBE=-915.7609 %
+2026-11-29 17:29:26,306 [INFO] soc_calculation: SOC_Simps_orig_realistic                 MAE=nan RMSE=nan MaxAE=nan MBE=+nan %
+2026-11-29 17:29:26,315 [INFO] soc_calculation: SOC_Trapz_Lagrange_realistic             MAE=983.5740 RMSE=1128.6323 MaxAE=1798.7701 MBE=-981.0631 %
+2026-11-29 17:29:26,323 [INFO] soc_calculation: SOC_Simps_Lagrange_realistic             MAE=nan RMSE=nan MaxAE=nan MBE=+nan %
+2026-11-29 17:29:26,331 [INFO] soc_calculation: SOC_Trapz_Spline_realistic               MAE=1017.7323 RMSE=1167.5834 MaxAE=1866.4021 MBE=-1015.2576 %
+2026-11-29 17:29:26,339 [INFO] soc_calculation: SOC_Simps_Spline_realistic               MAE=1059.3514 RMSE=1787.5769 MaxAE=6571.9411 MBE=-700.3657 %
+2026-11-29 17:29:26,353 [INFO] __main__: SOC calculation complete (60.8 s).
+2026-11-29 17:29:26,354 [INFO] __main__: 
+--- PHASE 6: Figure Generation ---
+2026-11-29 17:29:26,354 [INFO] plotting: Generating figures...
+2026-11-29 17:29:26,787 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-11-29 17:29:26,789 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-11-29 17:29:27,532 [INFO] plotting: Figure saved → results\figures\fig01_battery_power_full.png
+2026-11-29 17:29:27,934 [INFO] plotting: Figure saved → results\figures\fig02_lagrange_5min.png
+2026-11-29 17:29:28,385 [INFO] plotting: Figure saved → results\figures\fig03_spline_5min.png
+2026-11-29 17:29:28,821 [INFO] plotting: Figure saved → results\figures\fig04_interpolation_error_comparison.png
+2026-11-29 17:29:29,493 [INFO] plotting: Figure saved → results\figures\fig05_charge_discharge_profiles.png
+2026-11-29 17:29:30,448 [INFO] plotting: Figure saved → results\figures\fig06_cumulative_energy_1min.png
+2026-11-29 17:29:30,751 [INFO] plotting: Figure saved → results\figures\fig07_energy_error_vs_resolution.png
+2026-11-29 17:29:31,509 [INFO] plotting: Figure saved → results\figures\fig08_soc_trapz_ideal.png
+2026-11-29 17:29:32,091 [INFO] plotting: Figure saved → results\figures\fig09_soc_simpson_ideal.png
+2026-11-29 17:29:32,543 [INFO] plotting: Figure saved → results\figures\fig10_soc_error_over_time.png
+2026-11-29 17:29:32,971 [INFO] plotting: Figure saved → results\figures\fig11_soc_all_variants.png
+2026-11-29 17:29:33,569 [INFO] plotting: Figure saved → results\figures\fig12_monthly_statistics.png
+2026-11-29 17:29:33,993 [INFO] plotting: Figure saved → results\figures\fig13_soc_seasonal_heatmap.png
+2026-11-29 17:29:33,994 [INFO] plotting: All figures saved to results\figures
+2026-11-29 17:29:33,994 [INFO] __main__: Figures complete (7.6 s).
+2026-11-29 17:29:33,994 [INFO] __main__: 
+--- PHASE 7: Table & Excel Export ---
+2026-11-29 17:29:34,003 [INFO] validation: Table saved → results\tables\inventaire_dataset.csv
+2026-11-29 17:29:34,008 [INFO] validation: Table saved → results\tables\qualite_donnees.csv
+2026-11-29 17:29:34,011 [INFO] validation: Table saved → results\tables\comparaison_interpolation.csv
+2026-11-29 17:29:34,013 [INFO] validation: Table saved → results\tables\comparaison_integration.csv
+2026-11-29 17:29:34,203 [INFO] validation: Table saved → results\tables\estimation_soc.csv
+2026-11-29 17:29:34,205 [INFO] validation: Table saved → results\tables\metriques_erreur_soc.csv
+2026-11-29 17:29:34,207 [INFO] validation: Table saved → results\tables\hypotheses_modele.csv
+2026-11-29 17:29:37,112 [INFO] validation: Excel workbook saved → results\tables\BESS_resultats_complets.xlsx
+2026-11-29 17:29:42,639 [INFO] __main__: 
+======================================================================
+2026-11-29 17:29:42,640 [INFO] __main__: Pipeline completed successfully in 94.1 seconds.
+2026-11-29 17:29:42,640 [INFO] __main__: ======================================================================
+2026-11-29 17:29:42,640 [INFO] __main__: 
+Outputs:
+2026-11-29 17:29:42,640 [INFO] __main__:   Figures  → results/figures
+2026-11-29 17:29:42,640 [INFO] __main__:   Tables   → results/tables
+2026-11-29 17:29:42,640 [INFO] __main__:   Reports  → results/reports
+2026-11-29 17:29:42,641 [INFO] __main__:   Logs     → results/logs

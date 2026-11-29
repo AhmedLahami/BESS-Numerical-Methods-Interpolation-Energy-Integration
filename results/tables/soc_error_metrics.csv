@@ -1,0 +1,13 @@
+variant,scenario,MAE_pct,RMSE_pct,MBE_pct,MaxAE_pct,SOC_max_pct,SOC_min_pct,n_above_100,n_below_0
+SOC_Trapz_orig_ideal,ideal,173.9424,231.6622,75.0585,590.8638,590.86,-418.64,201516,80622
+SOC_Simps_orig_ideal,ideal,,,,,,,72758,38391
+SOC_Trapz_Lagrange_ideal,ideal,163.0577,210.4057,-45.7057,575.6364,411.17,-475.64,101190,168077
+SOC_Simps_Lagrange_ideal,ideal,,,,,,,5781,0
+SOC_Trapz_Spline_ideal,ideal,160.3657,207.3054,-46.2268,571.7033,403.95,-471.7,99788,168603
+SOC_Simps_Spline_ideal,ideal,1076.0106,1733.3702,306.8618,4834.9454,4004.02,-4734.96,192510,114923
+SOC_Trapz_orig_realistic,realistic,917.7055,1046.1904,-915.7609,1674.2097,110.0,-1574.21,1174,352811
+SOC_Simps_orig_realistic,realistic,,,,,,,46633,64097
+SOC_Trapz_Lagrange_realistic,realistic,983.574,1128.6323,-981.0631,1798.7701,117.53,-1698.77,2169,350381
+SOC_Simps_Lagrange_realistic,realistic,,,,,,,2168,1071
+SOC_Trapz_Spline_realistic,realistic,1017.7323,1167.5834,-1015.2576,1866.4021,117.17,-1766.4,2167,350643
+SOC_Simps_Spline_realistic,realistic,1059.3514,1787.5769,-700.3657,6571.9411,2112.66,-6471.94,55615,288599

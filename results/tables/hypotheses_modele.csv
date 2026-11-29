@@ -1,0 +1,11 @@
+Paramètre,Valeur utilisée,Source,Statut
+Convention signe P_BAT,"P_BAT < 0 = charge, P_BAT > 0 = décharge",Inférence depuis profil SOC_REAL,Hypothèse documentée
+Point de mesure,Interface AC (côté réseau),Hypothèse EMS simulation,Non confirmé — à vérifier
+Capacité nominale,30.72 kWh (lu depuis ESS_MAX),"Colonne ESS_MAX, 1ère ligne de chaque jour",Validé par données
+Rendement charge (scénario idéal),η_c = 1.00,Hypothèse pour isolation des méthodes numériques,Hypothèse documentée
+Rendement décharge (scénario idéal),η_d = 1.00,Hypothèse pour isolation des méthodes numériques,Hypothèse documentée
+Rendement charge (scénario réaliste),η_c = 0.95,Valeur typique Li-ion — analyse de sensibilité,Hypothèse documentée
+Rendement décharge (scénario réaliste),η_d = 0.95,Valeur typique Li-ion — analyse de sensibilité,Hypothèse documentée
+SOC_REAL,Référence de comparaison,Calculé par le modèle EMS (simulation),"Référence simulation, non mesure physique"
+Résolution temporelle de base,1 minute,Observé dans les données CSV,Validé par données
+Période d'analyse,13 février — 31 décembre 2019,Étendue complète du jeu de données,Validé par données
