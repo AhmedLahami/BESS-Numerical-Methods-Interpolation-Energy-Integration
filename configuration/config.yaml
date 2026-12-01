@@ -11,8 +11,7 @@
 # ----------------------------------------------------------
 data:
   # Root directory containing monthly sub-folders (02.February, 03.March, …)
-  raw_data_dir: "c:/Users/HP/Desktop/Projects/BESS TA/PV_Battery_EMS_Operational_Dataset/PV_Battery_EMS_Operational_Dataset/Dataset"
-
+  raw_data_dir: "data/raw/PV_Battery_EMS_Operational_Dataset/Dataset"
   # Where to write cleaned/processed files
   processed_dir: "data/processed"
 
