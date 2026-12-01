@@ -245,122 +245,7 @@ Some estimated SOC trajectories move outside the physical interval of 0–100%, 
 
 The SOC experiment is consequently retained as an exploratory analysis and a discussion of model limitations, not as a validated SOC prediction method.
 
-## 7. Software Architecture
-
-The project is organised into independent Python modules.
-
-| Module | Responsibility |
-|---|---|
-| `main.py` | Executes the complete analysis pipeline |
-| `data_inspection.py` | Inspects source files and builds the dataset inventory |
-| `data_preprocessing.py` | Loads, merges and cleans the data |
-| `interpolation.py` | Implements and compares Lagrange and cubic spline interpolation |
-| `integration.py` | Implements trapezoidal and Simpson integration |
-| `soc_calculation.py` | Performs exploratory SOC estimation |
-| `plotting.py` | Generates figures and visual comparisons |
-| `validation.py` | Computes error metrics and exports comparison tables |
-| `configuration/config.yaml` | Stores data paths, column mappings, assumptions and method settings |
-
-The main pipeline follows these stages:
-
-**Data inspection → Preprocessing → Interpolation → Integration → SOC calculation → Visualisation → Validation and export**
-
-## 8. Repository Structure
-
-```text
-BESS-interpolation/
-│
-├── code/
-│   ├── main.py
-│   ├── data_inspection.py
-│   ├── data_preprocessing.py
-│   ├── interpolation.py
-│   ├── integration.py
-│   ├── soc_calculation.py
-│   ├── plotting.py
-│   └── validation.py
-│
-├── configuration/
-│   └── config.yaml
-│
-├── data/
-│   └── processed/
-│
-├── results/
-│   ├── figures/
-│   ├── tables/
-│   ├── reports/
-│   └── logs/
-│
-├── tests/
-│
-├── requirements.txt
-└── README.md
-```
-
-## 9. Installation and Execution
-
-### Requirements
-
-- Python 3.10 or later recommended.
-- NumPy
-- Pandas
-- SciPy
-- Matplotlib
-- Seaborn
-- PyYAML
-- OpenPyXL
-
-### Clone the repository
-
-```bash
-git clone https://github.com/AhmedLahami/BESS-interpolation.git
-cd BESS-interpolation
-```
-
-### Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it:
-
-Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-Linux/macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-### Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Configure the dataset
-
-Download the original dataset and place its daily CSV files in the directory structure expected by `configuration/config.yaml`.
-
-Update `raw_data_dir` to point to your local dataset directory.
-
-### Run the complete pipeline
-
-From the repository root:
-
-```bash
-python code/main.py --config configuration/config.yaml
-```
-
-The pipeline generates figures, tables, comparison metrics and logs in the configured `results/` directories.
-
-## 10. Limitations
+## 7. Limitations
 
 The following limitations must be considered when interpreting the results:
 
@@ -372,7 +257,7 @@ The following limitations must be considered when interpreting the results:
 - The project does not implement a complete battery electrochemical model or industrial BMS.
 - The results are based on a specific dataset and experimental period and should not be generalised to every BESS.
 
-## 11. Conclusion
+## 8. Conclusion
 
 This project demonstrates the practical application of numerical interpolation and integration methods to battery energy storage data.
 
