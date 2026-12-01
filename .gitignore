@@ -1,0 +1,15 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Raw dataset
+data/raw/
+
+# Temporary files
+*.log
+.DS_Store
