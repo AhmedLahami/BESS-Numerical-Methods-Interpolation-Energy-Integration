@@ -280,5 +280,3 @@ The repository is retained as a documented academic and engineering portfolio pr
 **Ahmed Lahami**
 
 GitHub: [AhmedLahami](https://github.com/AhmedLahami)
-
-Project repository: [BESS-interpolation](https://github.com/AhmedLahami/BESS-interpolation)
